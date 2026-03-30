@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me and Goose</title>
+  <meta property="og:title" content="About me and goose">
+  <meta property="og:description" content="Thanks for using goose, this is the full explanation of why i'm discontinuing this project...">
+  <meta property="og:site_name" content="afkar.lol">
+  <meta property="og:type" content="website">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #202225;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loading.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loading-text {
+      font-size: 1.2rem;
+      color: #7289da;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #7289da;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #202225;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      cursor: pointer;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .overlay-text {
+      font-size: 1.5rem;
+      color: #7289da;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 2rem;
+      padding: 2rem;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+    }
+
+    .content.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .gif-container img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .message {
+      max-width: 400px;
+    }
+
+    .message h1 {
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .message p {
+      font-size: 1.2rem;
+      color: #7289da;
+    }
+  </style>
+</head>
+<body>
+  <div class="loading" id="loading">
+    <p class="loading-text">
+      <span class="spinner"></span>
+      Loading...
+    </p>
+  </div>
+
+  <div class="overlay" id="overlay" style="display: none;">
+    <p class="overlay-text">click anywhere to open the site</p>
+  </div>
+
+  <div class="content" id="content">
+    <div class="gif-container">
+      <img src="rickroll-roll.gif" alt="Rickroll GIF">
+    </div>
+    <div class="message">
+      <h1>You got rickrolled 😂😂</h1>
+      <p>april fools lololololol</p>
+    </div>
+  </div>
+
+  <audio id="audio" preload="auto">
+    <source src="rickroll.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const loading = document.getElementById('loading');
+    const overlay = document.getElementById('overlay');
+    const content = document.getElementById('content');
+    const audio = document.getElementById('audio');
+    const gif = document.querySelector('.gif-container img');
+
+    let gifLoaded = false;
+    let audioLoaded = false;
+
+    if (gif.complete) {
+      gifLoaded = true;
+    } else {
+      gif.addEventListener('load', function() {
+        gifLoaded = true;
+        checkReady();
+      });
+    }
+
+    audio.addEventListener('canplaythrough', function() {
+      audioLoaded = true;
+      checkReady();
+    });
+
+    audio.addEventListener('error', function() {
+      audioLoaded = true;
+      checkReady();
+    });
+
+    function checkReady() {
+      if (gifLoaded && audioLoaded) {
+        loading.classList.add('hidden');
+        
+        setTimeout(() => {
+          loading.style.display = 'none';
+          overlay.style.display = 'flex';
+          overlay.offsetHeight;
+          overlay.classList.remove('hidden');
+        }, 500);
+      }
+    }
+
+    overlay.addEventListener('click', function() {
+      overlay.classList.add('hidden');
+      content.classList.add('visible');
+      audio.play().catch(e => console.log('Audio play failed:', e));
+      setTimeout(() => {
+        overlay.remove();
+      }, 800);
+    });
+    
+    checkReady();
+  </script>
+</body>
+</html>
